@@ -1,0 +1,73 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "SemVer to publish (e.g. 0.2.0) — no v prefix"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Resolve package version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            VER="${{ github.event.inputs.version }}"
+          else
+            REF="${GITHUB_REF_NAME}"
+            VER="${REF#v}"
+          fi
+          if [[ ! "$VER" =~ ^[0-9]+\.[0-9]+\.[0-9]+ ]]; then
+            echo "Invalid version: $VER (expected SemVer like 0.2.0)"
+            exit 1
+          fi
+          echo "pkg_version=$VER" >> "$GITHUB_OUTPUT"
+          echo "Publishing version: $VER"
+
+      - name: Sync dependencies
+        run: uv sync --all-groups
+
+      - name: Test
+        run: uv run pytest --cov=oclarcdo
+
+      - name: Patch version for release
+        run: |
+          uv version "${{ steps.version.outputs.pkg_version }}"
+
+      - name: Build
+        run: uv build -o artifacts
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: artifacts
+          skip-existing: true
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ steps.version.outputs.pkg_version }}
+          path: artifacts/*
