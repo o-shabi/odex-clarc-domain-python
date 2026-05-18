@@ -3,6 +3,7 @@
 [![PyPI](https://img.shields.io/pypi/v/oclarcdo)](https://pypi.org/project/oclarcdo/)
 [![Python](https://img.shields.io/pypi/pyversions/oclarcdo)](https://pypi.org/project/oclarcdo/)
 [![CI](https://github.com/o-shabi/odex-clarc-domain-python/actions/workflows/ci.yml/badge.svg)](https://github.com/o-shabi/odex-clarc-domain-python/actions/workflows/ci.yml)
+[![Release](https://github.com/o-shabi/odex-clarc-domain-python/actions/workflows/release.yml/badge.svg)](https://github.com/o-shabi/odex-clarc-domain-python/actions/workflows/release.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Reusable **domain-layer** building blocks for **Python**: aggregates, domain events, specifications, guard policies, persistence-oriented repository protocols, and transaction abstractions. **No web framework or ORM dependency**—use from FastAPI, Django, CLI tools, or any host.
