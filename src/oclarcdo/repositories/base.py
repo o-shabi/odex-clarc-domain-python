@@ -16,11 +16,9 @@ class BaseRepositoryProtocol(Protocol):
     async def execute_in_transaction_async(
         self,
         operation: Callable[[], Awaitable[TResponse]],
-    ) -> TResponse:
-        ...
+    ) -> TResponse: ...
 
     async def execute_in_transaction_with_context_async(
         self,
         operation: Callable[[TransactionContextProtocol], Awaitable[TResponse]],
-    ) -> TResponse:
-        ...
+    ) -> TResponse: ...

@@ -12,6 +12,5 @@ def test_domain_exception_types() -> None:
     assert EntityNotFoundException("User", 1).type == ExceptionType.ENTITY_NOT_FOUND
     assert ConcurrencyException("User", 1).type == ExceptionType.CONCURRENCY
     assert (
-        InvalidEntityStateException("Order", "cancelled").type
-        == ExceptionType.INVALID_ENTITY_STATE
+        InvalidEntityStateException("Order", "cancelled").type == ExceptionType.INVALID_ENTITY_STATE
     )
